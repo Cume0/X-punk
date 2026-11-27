@@ -25,7 +25,7 @@ public class UIManager : MonoBehaviour
     Pawn thisUnitData;
 
     Dictionary<Guid, PathLineVisual> pathLineVisuals = new Dictionary<Guid, PathLineVisual>();
-    Dictionary<Guid, PathLineVisual> WorldSpaceCanvas = new Dictionary<Guid, PathLineVisual>();
+    Dictionary<Guid, Transform> FirstPersonCameraPositions = new Dictionary<Guid, Transform>();
     public void Initialize()
     {
         gameEvents = GameManager.gameEvents;
@@ -51,6 +51,7 @@ public class UIManager : MonoBehaviour
             Pawn pawnData = pawn.GetComponent<Pawn>();
             pathLine.Initialize(pawnData.id);
             pathLineVisuals.Add(pawnData.id, pathLine);
+            FirstPersonCameraPositions.Add(pawnData.id, pawn.transform.GetComponentInChildren<CameraPosition>().transform);
         }
 
         TacticUI = GameObject.Find("TacticUI");
@@ -95,7 +96,15 @@ public class UIManager : MonoBehaviour
 
         gameEvents.ShootingModeActivated();
 
-        mainCameraObject.transform.SetParent(thisUnit.transform.Find("FirstPersonCameraPosition"));
+        if (FirstPersonCameraPositions.TryGetValue(thisUnitData.id, out Transform transform))
+        {
+            mainCameraObject.transform.SetParent(transform);
+        }
+        else
+        {
+            print("Can't find Pawns FirstPersonCameraPosition");
+            return;
+        }
 
         isometricCameraController.enabled = false;
 

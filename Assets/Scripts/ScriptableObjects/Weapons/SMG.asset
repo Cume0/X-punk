@@ -13,7 +13,12 @@ MonoBehaviour:
   m_Name: SMG
   m_EditorClassIdentifier: Assembly-CSharp::WeaponInfo
   weaponName: Type-84 'Drache'
+  weaponPrefab: {fileID: 1678513384147861487, guid: 1d6e64dd9f5be7c43958b2d71ba43c1f, type: 3}
+  bulletPrefab: {fileID: 3493620882645402865, guid: ea0ac74ca8b7b164c9f299b78e38a5cc, type: 3}
+  shootSoundl: {fileID: 0}
   attackDamage: 10
-  accuracy: 3
-  attackSpeed: 3
+  shotsPerAction: 1
+  maxDispersionAngle: 0
+  minDispersionAngle: 0
   attackRange: 30
+  armorPenetration: 0

@@ -16,7 +16,7 @@ MonoBehaviour:
   team: 0
   baseMoveSpeed: 30
   baseMovePoints: 20
-  baseActionPoints: 3
+  baseActionPoints: 100
   baseMaxHealth: 100
   baseCurrentHealth: 100
   baseAccuracy: 80

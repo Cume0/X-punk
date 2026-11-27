@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Human Body Upper Mask
+  m_Mask: 00000000010000000100000000000000000000000100000001000000010000000100000000000000000000000100000001000000
+  m_Elements:
+  - m_Path: 
+    m_Weight: 1
+  - m_Path: Coat.001
+    m_Weight: 0
+  - m_Path: Coatchestback.001
+    m_Weight: 0
+  - m_Path: coatcollar.001
+    m_Weight: 0
+  - m_Path: coatwings.001
+    m_Weight: 0
+  - m_Path: STAR (Coat).001
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/coatfront1.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/coatfront1.l/coatfront2.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/coatfront1.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/coatfront1.r/coatfront2.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/coattail1.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/coattail1.l/coattail2.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/coattail1.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/coattail1.r/coattail2.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/neck
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/neck/head
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/neck/head/Starling_Mask.001
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/index1.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/index1.l/index2.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/index1.l/index2.l/index3.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/little1.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/little1.l/little2.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/little1.l/little2.l/little3.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/middlefinger1.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/middlefinger1.l/middlefinger2.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/middlefinger1.l/middlefinger2.l/middlefinger3.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/ringfinger1.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/ringfinger1.l/ringfinger2.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/ringfinger1.l/ringfinger2.l/ringfinger3.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/thumb1.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/thumb1.l/thumb2.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.l/upperarm.l/forearm.l/hand.l/thumb1.l/thumb2.l/thumb3.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/index1.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/index1.r/index2.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/index1.r/index2.r/index3.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/little1.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/little1.r/little2.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/little1.r/little2.r/little3.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/middlefinger1.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/middlefinger1.r/middlefinger2.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/middlefinger1.r/middlefinger2.r/middlefinger3.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/ringfinger1.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/ringfinger1.r/ringfinger2.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/ringfinger1.r/ringfinger2.r/ringfinger3.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/thumb1.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/thumb1.r/thumb2.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/spine/chest/shoulder.r/upperarm.r/forearm.r/hand.r/thumb1.r/thumb2.r/thumb3.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/thigh.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/thigh.l/foreleg.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/thigh.l/foreleg.l/foot.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/thigh.l/foreleg.l/foot.l/toes.l
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/thigh.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/thigh.r/foreleg.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/thigh.r/foreleg.r/foot.r
+    m_Weight: 1
+  - m_Path: STAR (Coat).001/pelvis/thigh.r/foreleg.r/foot.r/toes.r
+    m_Weight: 1
+  - m_Path: StarBody.001
+    m_Weight: 0

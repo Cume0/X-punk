@@ -18,8 +18,30 @@ public class AnimatorController : MonoBehaviour
     }
     public void SetXZ()
     {
-        animator.SetFloat("x", navMeshAgent.velocity.x / navMeshAgent.speed);
-        animator.SetFloat("z", navMeshAgent.velocity.z / navMeshAgent.speed);
-        animator.SetFloat("Speed", navMeshAgent.velocity.magnitude / navMeshAgent.speed);
+        Vector3 globalVelocity = navMeshAgent.velocity;
+        Vector3 localVelocity = transform.InverseTransformDirection(globalVelocity);
+        float currentSpeed = navMeshAgent.speed;
+        
+        if (currentSpeed > 0)
+        {
+            float localX = localVelocity.x / currentSpeed;
+            float localZ = localVelocity.z / currentSpeed;
+
+            animator.SetFloat("x", localX);
+            animator.SetFloat("z", localZ);
+        }
+        else
+        {
+            animator.SetFloat("x", 0);
+            animator.SetFloat("z", 0);
+        }
+
+        float speedRatio = (currentSpeed > 0) ? (globalVelocity.magnitude / currentSpeed) : 0f;
+        animator.SetFloat("Speed", speedRatio);
+    }
+
+    public void AnimationTriggerDelegate(string Trigger)
+    {
+        animator.SetTrigger(Trigger);
     }
 }

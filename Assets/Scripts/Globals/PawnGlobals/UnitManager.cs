@@ -30,6 +30,7 @@ public class UnitManager : MonoBehaviour
 
     public void VictimDeletion(Guid victimID)
     {  
+        print($"Removing {victimID} from pawns and initiative order.");
         int victimIndex = turnManager.initiativeOrder.FindIndex(x => x.id == victimID);
 
         if (victimIndex < turnManager.currentTurn)

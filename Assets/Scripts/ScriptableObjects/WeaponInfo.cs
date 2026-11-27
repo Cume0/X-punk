@@ -7,6 +7,7 @@ public class WeaponInfo : ScriptableObject
     [Header("View")]
     public string weaponName;
     public GameObject weaponPrefab;
+    public GameObject bulletPrefab;
     public AudioClip shootSoundl;
 
     [Header("Stats")]

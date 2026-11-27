@@ -64,28 +64,11 @@ public class ShootingController : MonoBehaviour
 
         if (shootAction.action.WasPerformedThisFrame())
         {
-            if (selectedUnitData.actionPoints <= 0)
-            {
-                print("No action points left");
-                return;
-            }
-
-            hittedTargets.Clear();
+            selectedUnitData.TryToShoot();
             
             ShootingRay = mainCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
             Debug.DrawRay(ShootingRay.origin, ShootingRay.direction * 100f, Color.red, 10f);
-
-            int maskExceptMarker = LayerMask.GetMask("EnemyUnits", "PlayerUnits", "Objects", "Terrain");
-
-            if (!Physics.Raycast(ShootingRay, out hitInfo, selectedUnitData.weaponInfo.attackRange, maskExceptMarker))
-            {
-                return;
-            }
-            hittedTargets.Add(hitInfo.collider.gameObject);
             
-            gameEvents.AttackTrigger(selectedUnitData.id, hittedTargets);
-
-            selectedUnitData.actionPoints--;
         }
 
         if (aimAction.action.IsPressed())

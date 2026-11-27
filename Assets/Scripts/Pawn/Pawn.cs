@@ -4,6 +4,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.AI;
 using Cumeo.Utils;
+using Unity.VisualScripting;
+using System.Data.Common;
+using UnityEngine.Animations.Rigging;
 
 public class Pawn : MonoBehaviour, IDamageable
 {
@@ -25,6 +28,7 @@ public class Pawn : MonoBehaviour, IDamageable
     [Header("Stats")]
     public int MaxHealth;
     public int CurrentHealth;
+    public int armorClass;
 
     public float MaxMovePoints;
     public float CurrentMovePoints;
@@ -44,8 +48,12 @@ public class Pawn : MonoBehaviour, IDamageable
     NavMeshObstacle navMeshObstacle;
     EventCameraAssigner eventCameraAssigner;
     AnimatorController animatorController;
+    public RigBuilder rigBuilder;
     [HideInInspector] public GameObject selectedUnitSelectionSign;
     [HideInInspector] public WorldSpaceUIBar HealthBar;
+    BodyPart[] bodyParts;
+    WeaponSocket weaponSocket;
+    RangedWeapon EquipedWeapon;
 
     int IDamageable.CurrentHealth { get => CurrentHealth; set => CurrentHealth = value; }
     int IDamageable.MaxHealth { get => MaxHealth; set => MaxHealth = value; }
@@ -60,17 +68,35 @@ public class Pawn : MonoBehaviour, IDamageable
         selectedUnitSelectionSign.SetActive(false);
 
         gameEvents.onPawnsTurn += BeginTurn;
-    
+        gameEvents.onShootingModeActivated += StartAimming;
+        gameEvents.onShootingModeDeactivated += StopAimming;
+
+        // Getting Components
         navMeshAgent = GetComponent<NavMeshAgent>();
         navMeshObstacle = GetComponent<NavMeshObstacle>();
         animatorController = GetComponentInChildren<AnimatorController>();
+        rigBuilder = GetComponentInChildren<RigBuilder>();
         eventCameraAssigner = GetComponentInChildren<EventCameraAssigner>();
         HealthBar = GetComponentInChildren<WorldSpaceUIBar>();
+        bodyParts = GetComponentsInChildren<BodyPart>();
+        weaponSocket = GetComponentInChildren<WeaponSocket>();
+        weaponSocket.Initialize(weaponInfo, this);
 
+        EquipedWeapon = GetComponentInChildren<RangedWeapon>();
+
+        // Initializations
         animatorController.Initialize(navMeshAgent);
         eventCameraAssigner.Initialize();
         HealthBar.Initialize(pawnInfo.baseMaxHealth, pawnInfo.baseCurrentHealth);
 
+        foreach (var bodyPart in bodyParts)
+        {
+            bodyPart.Initialize(this);
+        }
+
+        EquipedWeapon.Initialize(weaponInfo, this);
+        
+        // Geting Info
         path = new NavMeshPath();
 
         state = StatesEnum.Inactive;
@@ -178,17 +204,51 @@ public class Pawn : MonoBehaviour, IDamageable
         yield break;
     }
 
-    public void TakeDamage(int damage)
+    public void TryToShoot()
     {
-        CurrentHealth -= damage;
-        HealthBar.ChangeValue(-damage);
-        
-        if (CurrentHealth <= 0)
+        if (actionPoints <= 0)
         {
-            gameEvents.Die(id);
-            Destroy(gameObject);
+            print($"{pawnInfo.name} can't shoot, not enough action points");
+            return;
         }
-    } 
+
+        print($"Shooting {EquipedWeapon.shotsPerAction} bullets");
+        for (int i = 0; i < EquipedWeapon.shotsPerAction; i++)
+        {
+            EquipedWeapon.Shoot(1);
+        }
+
+        actionPoints--;
+    }
+
+    public void StartAimming()
+    {
+        animatorController.AnimationTriggerDelegate("StartAiming");
+    }
+        public void StopAimming()
+    {
+        animatorController.AnimationTriggerDelegate("StopAiming");
+    }
+
+    public void TakeDamage(int damageFromBodyPart)
+    {
+        print($"{gameObject.name} took {damageFromBodyPart} damage from body part.");
+        
+        if (CurrentHealth - damageFromBodyPart <= 0)
+        {
+            print($"{gameObject.name} has died.");
+
+            CurrentHealth = 0;
+            HealthBar.ChangeValue(-damageFromBodyPart);
+            gameEvents.Die(id);
+            gameObject.SetActive(false);
+        }
+        else
+        {
+            CurrentHealth -= damageFromBodyPart;
+            HealthBar.ChangeValue(-damageFromBodyPart);
+        }
+    }
 
     public Guid guid { get => id; }
 

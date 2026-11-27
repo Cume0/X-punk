@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 449333701297909233}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.0642, z: 0.0761}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -41,6 +41,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4349301775321419654}
+  - component: {fileID: 42603990708569118}
   m_Layer: 0
   m_Name: SMG
   m_TagString: Untagged
@@ -63,8 +64,67 @@ Transform:
   m_Children:
   - {fileID: 132706652614846012}
   - {fileID: 4105912058062241759}
+  - {fileID: 5827376710999556105}
+  - {fileID: 8701557570941124730}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &42603990708569118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678513384147861487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf9e8be17c496384180ce7d38070b5b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RangedWeapon
+  owner: {fileID: 0}
+  ballisticProjectileData: {fileID: 0}
+  weaponName: 
+  weaponPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 0}
+  shootSoundl: {fileID: 0}
+  shotsPerAction: 0
+  maxDispersionAngle: 0
+  minDispersionAngle: 0
+  attackRange: 0
+  armorPenetration: 0
+  leftGripTransform: {fileID: 5827376710999556105}
+  rightGripTransform: {fileID: 8701557570941124730}
+  barrelTransform: {fileID: 4105912058062241759}
+--- !u!1 &4496804153703935464
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8701557570941124730}
+  m_Layer: 0
+  m_Name: RightHandGrip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8701557570941124730
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4496804153703935464}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.23234215, y: 0, z: 0, w: 0.97263414}
+  m_LocalPosition: {x: 0, y: -0.004, z: -0.0194}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4349301775321419654}
+  m_LocalEulerAnglesHint: {x: 26.87, y: 0, z: 0}
 --- !u!1 &4911696765418865858
 GameObject:
   m_ObjectHideFlags: 0
@@ -74,6 +134,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4105912058062241759}
+  - component: {fileID: 6679230371408230832}
   m_Layer: 0
   m_Name: Barrel
   m_TagString: Untagged
@@ -90,12 +151,55 @@ Transform:
   m_GameObject: {fileID: 4911696765418865858}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0253, z: 0.1985}
+  m_LocalPosition: {x: 0, y: 0.0256, z: 0.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4349301775321419654}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6679230371408230832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4911696765418865858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e4e53d9574f2994b92fc901746a3e19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Barrel
+--- !u!1 &8883495539856623227
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5827376710999556105}
+  m_Layer: 0
+  m_Name: LeftHandGrip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5827376710999556105
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8883495539856623227}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.2304335, y: -0, z: -0, w: 0.9730881}
+  m_LocalPosition: {x: 0, y: 0.001, z: 0.2271}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4349301775321419654}
+  m_LocalEulerAnglesHint: {x: 26.645, y: 0, z: 0}
 --- !u!1001 &8830489829578443008
 PrefabInstance:
   m_ObjectHideFlags: 0

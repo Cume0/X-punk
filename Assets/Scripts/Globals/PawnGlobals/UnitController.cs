@@ -63,7 +63,7 @@ public class UnitController : MonoBehaviour
 
     public void Selector()
     {
-        int maskExceptMarker = ~LayerMask.GetMask("PlannedPosition");
+        int maskExceptMarker = ~LayerMask.GetMask("PlayerUnit");
 
         bool hasHit = Physics.Raycast(CameraRay, out hit, Mathf.Infinity, maskExceptMarker); //shoot raycast
         if (!hasHit) return;

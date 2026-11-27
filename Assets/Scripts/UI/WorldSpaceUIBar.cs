@@ -23,7 +23,16 @@ public class WorldSpaceUIBar : MonoBehaviour
 
         fullWidth = barBottom.sizeDelta.x;
     }
-    
+
+    /*
+        <summary>
+        Changes the current value of the bar and animates the change over time.
+        </summary>
+
+        <param name="amount">
+        The amount to change the current value by. Negative to inflict damage, positive to heal
+        </param>
+    */
     public void ChangeValue(int amount)
     {
         CurrentValue = Mathf.Clamp(CurrentValue + amount, 0, MaxValue);
