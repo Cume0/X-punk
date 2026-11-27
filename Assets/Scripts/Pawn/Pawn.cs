@@ -38,6 +38,9 @@ public class Pawn : MonoBehaviour, IDamageable
 
     public int initiative;
 
+    [Header("Aim (debug slider: change it in Play mode)")]
+    [Range(0f, 100f)] public float aimSkill = 50f;
+
     [Header("Components")]
     public EnemyAI AI;
 
@@ -107,6 +110,7 @@ public class Pawn : MonoBehaviour, IDamageable
         CurrentMovePoints = MaxMovePoints;
         maxActionPoints = pawnInfo.baseActionPoints;
         actionPoints = maxActionPoints;
+        aimSkill = pawnInfo.baseAimSkill;
         initiative = getInitiative();
 
         navMeshAgent.enabled = false;
@@ -204,21 +208,23 @@ public class Pawn : MonoBehaviour, IDamageable
         yield break;
     }
 
-    public void TryToShoot()
+    public RangedWeapon Weapon => EquipedWeapon;
+
+    public bool CanSpendActionPoints(int cost)
     {
-        if (actionPoints <= 0)
+        return actionPoints >= cost;
+    }
+
+    public bool TrySpendActionPoints(int cost)
+    {
+        if (actionPoints < cost)
         {
-            print($"{pawnInfo.name} can't shoot, not enough action points");
-            return;
+            print($"{pawnInfo.name} can't act, not enough action points");
+            return false;
         }
 
-        print($"Shooting {EquipedWeapon.shotsPerAction} bullets");
-        for (int i = 0; i < EquipedWeapon.shotsPerAction; i++)
-        {
-            EquipedWeapon.Shoot(1);
-        }
-
-        actionPoints--;
+        actionPoints -= cost;
+        return true;
     }
 
     public void StartAimming()
