@@ -18,4 +18,8 @@ public class PawnInfo : ScriptableObject
     public int baseAccuracy;  
     public int baseDefence; 
     public int baseEvasion;
+
+    [Header ("Aim")]
+    [Tooltip("0 = untrained (accuracy circles x1.5), 100 = expert (x0.5). Progression comes later.")]
+    [Range(0f, 100f)] public float baseAimSkill = 50f;
 }
