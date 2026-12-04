@@ -16,22 +16,8 @@ public class FirstPersonCameraController : MonoBehaviour
     public Transform playerBody;
     float xRotation = 0f;
 
-    public bool IsLookLocked { get; private set; }
-
     public void Initialize()
     {}
-
-    /// <summary>
-    /// Freezes / unfreezes the view. While frozen the cursor is released so UI (the Fire button) can be clicked.
-    /// </summary>
-    public void SetLookLocked(bool locked)
-    {
-        IsLookLocked = locked;
-
-        if (!isActiveAndEnabled) return; // not in first person: leave the cursor alone
-
-        Cursor.lockState = locked ? CursorLockMode.None : CursorLockMode.Locked;
-    }
 
     void LateUpdate()
     {
@@ -41,8 +27,6 @@ public class FirstPersonCameraController : MonoBehaviour
 
     private void HandleMouseLook()
     {
-        if (IsLookLocked) return;
-
         Vector2 lookVector = LookAction.action.ReadValue<Vector2>();
 
         float mouseX = lookVector.x * mouseSensitivity;
@@ -65,9 +49,7 @@ public class FirstPersonCameraController : MonoBehaviour
     private void OnEnable()
     {
         aimTarget = transform.parent.GetComponentInChildren<AimTarget>().transform;
-
-        IsLookLocked = false;
-
+        
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity; 
 
@@ -82,7 +64,6 @@ public class FirstPersonCameraController : MonoBehaviour
     private void OnDisable()
     {
         aimTarget = null;
-        IsLookLocked = false;
 
         LookAction.action?.Disable();
         Cursor.lockState = CursorLockMode.None;
